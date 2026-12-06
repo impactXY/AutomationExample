@@ -9,7 +9,10 @@ public class HomePage extends BasePage {
     private final By logoutAccountLink = By.cssSelector("a[href='/logout']");
     private final By contactUsLink = By.cssSelector("a[href='/contact_us']");
     private final By productsLink = By.cssSelector("a[href='/products']");
-    private final By cartLink = By.cssSelector("header a[href='/view_cart']");
+    private final By subscriptionHeader = By.xpath("//h2[text()='Subscription']");
+    private final By subscribeEmailInput = By.id("susbscribe_email");
+    private final By subscribeButton = By.id("subscribe");
+    private final By subscribeSuccessMessage = By.id("success-subscribe");
 
     private final By loggedInAs = By.xpath("//a[contains(text(), 'Logged in as')]");
 
@@ -59,5 +62,19 @@ public class HomePage extends BasePage {
     public ProductsPage goToProducts() {
         click(productsLink);
         return new ProductsPage(driver);
+    }
+
+    public boolean isSubscriptionVisible() {
+        return isVisible(subscriptionHeader);
+    }
+
+    public HomePage subscribe(String email) {
+        type(subscribeEmailInput, email);
+        click(subscribeButton);
+        return this;
+    }
+
+    public String getSubscriptionMessage() {
+        return getText(subscribeSuccessMessage);
     }
 }
