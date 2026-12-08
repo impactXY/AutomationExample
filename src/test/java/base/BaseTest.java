@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
@@ -23,7 +24,12 @@ public class BaseTest {
 
     @BeforeMethod
     public void setUp() {
-        ChromeDriver chrome = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        if(System.getenv("CI") != null) {
+            options.addArguments("--headless=new", "--window-size=1920,1080",
+                    "--no-sandbox", "--disable-dev-shm-usage");
+        }
+        ChromeDriver chrome = new ChromeDriver(options);
         blockAds(chrome);
         driver.set(chrome);
         getDriver().manage().window().maximize();
