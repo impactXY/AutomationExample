@@ -4,7 +4,9 @@ import base.BaseTest;
 import flows.UserFlows;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.*;
+import pages.AccountDeletedPage;
+import pages.HomePage;
+import pages.SignupLoginPage;
 
 public class LoginUserTest extends BaseTest {
     @Test

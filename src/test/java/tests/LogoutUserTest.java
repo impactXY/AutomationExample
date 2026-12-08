@@ -4,7 +4,6 @@ import base.BaseTest;
 import flows.UserFlows;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.AccountDeletedPage;
 import pages.HomePage;
 import pages.SignupLoginPage;
 

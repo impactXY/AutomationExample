@@ -4,9 +4,9 @@ import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.CartPage;
+import pages.CartPage.CartItem;
 import pages.HomePage;
 import pages.ProductsPage;
-import pages.CartPage.CartItem;
 
 import java.util.List;
 
