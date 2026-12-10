@@ -23,7 +23,12 @@ jobs:
         cache: maven
 
 
-    - name: Run tests
+    - name: Run smoke tests
+      if: github.event_name == 'push' || github.event_name == 'pull_request'
+      run: mvn -B test -Dgroups=smoke
+
+    - name: Run full regression
+      if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
       run: mvn -B test
 
     - name: Upload test reports
