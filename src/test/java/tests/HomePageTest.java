@@ -7,7 +7,7 @@ import pages.HomePage;
 
 public class HomePageTest extends BaseTest {
 
-    @Test
+    @Test(groups = "smoke")
     public void homePageLoad() {
         HomePage home = new HomePage(getDriver()).open(BASE_URL);
         Assert.assertEquals(home.getTitle(), "Automation Exercise");

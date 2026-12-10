@@ -11,7 +11,7 @@ import pages.ProductsPage;
 import java.util.List;
 
 public class CartTest extends BaseTest {
-    @Test
+    @Test(groups = "smoke")
     public void addProductsToCart() {
         ProductsPage products = new HomePage(getDriver()).goToProducts();
         List<String> names = products.getProductNames();

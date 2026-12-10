@@ -11,7 +11,7 @@ import java.util.List;
 public class ProductsApiTest {
     private static final String BASE_URI = "https://automationexercise.com/api";
 
-    @Test
+    @Test(groups = "smoke")
     public void getAllProductsReturned() {
         Response response = given()
                     .baseUri(BASE_URI)
