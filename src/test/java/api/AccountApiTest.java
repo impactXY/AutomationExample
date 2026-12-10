@@ -69,7 +69,7 @@ public class AccountApiTest {
         Assert.assertEquals(deleteJson.getString("message"), "Account deleted!", "Wrong message on delete");
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void verifyCorrectLogin() {
         String email = UserFlows.uniqueEmail();
         String pass = UserFlows.uniquePassword();

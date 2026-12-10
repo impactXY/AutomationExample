@@ -9,7 +9,7 @@ import pages.HomePage;
 import pages.SignupLoginPage;
 
 public class LoginUserTest extends BaseTest {
-    @Test
+    @Test(groups = "smoke")
     public void loginWithValidCredentials() {
         String name = "Test User";
         String email = UserFlows.uniqueEmail();

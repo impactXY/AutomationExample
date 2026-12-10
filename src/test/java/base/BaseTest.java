@@ -22,7 +22,7 @@ public class BaseTest {
         return driver.get();
     }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
         if(System.getenv("CI") != null) {
